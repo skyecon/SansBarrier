@@ -1,5 +1,9 @@
 # SansBarrier
 
+[![PyPI monthly downloads](https://img.shields.io/pypi/dm/sansbarrier)](https://pypistats.org/packages/sansbarrier)
+
+The badge uses public PyPI statistics and may show “package not found” until the first release is indexed. SansBarrier itself collects no usage data.
+
 **Because readable text should be readable by everyone.**
 
 SansBarrier helps accessible reading tools recover ordinary Unicode from supported Sans AI web fragments. Use it for your own documents or content you have permission to process. It operates locally. No browser, cloud services, OCR, screenshots or AI model required.
