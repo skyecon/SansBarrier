@@ -1,12 +1,12 @@
 # SansBarrier
 
-[![PyPI monthly downloads](https://img.shields.io/pypi/dm/sansbarrier)](https://pypistats.org/packages/sansbarrier)
+A page using the Sans AI font can look right in a browser while your HTML parser returns scrambled characters. SansBarrier is a Python library that matches glyphs in supported Sans AI HTML to recover readable text locally, without OCR, an AI model or a network request.
 
-The badge uses public PyPI statistics and may show “package not found” until the first release is indexed. SansBarrier itself collects no usage data.
+**Keep the original HTML.** SansBarrier needs the inline font definition and the class names that connect it to the text. If you only have the scrambled text from the clipboard, the mapping is missing.
 
-**Because readable text should be readable by everyone.**
+In one of our Sans AI 6.0.0 test documents, searching the raw text for `Room 204` found nothing. After `extract_text`, the same search found `Room 204 costs $37.95.`
 
-SansBarrier helps accessible reading tools recover ordinary Unicode from supported Sans AI web fragments. Use it for your own documents or content you have permission to process. It operates locally. No browser, cloud services, OCR, screenshots or AI model required.
+Use only documents you own or have permission to process. Recovery can be incomplete; check important details against the rendered page.
 
 ## Install
 
@@ -17,6 +17,10 @@ pip install sansbarrier
 ```
 
 The only runtime dependency is fontTools. No extension, font download or first-run setup is required. Verify the project and publisher before installing. To install a local checkout instead, use `python -m pip install .`.
+
+[![PyPI monthly downloads](https://img.shields.io/pypi/dm/sansbarrier)](https://pypistats.org/packages/sansbarrier)
+
+The badge uses public PyPI statistics. SansBarrier collects no usage data.
 
 ## Read a document
 
