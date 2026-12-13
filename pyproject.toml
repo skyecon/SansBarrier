@@ -15,6 +15,11 @@ keywords = ["accessibility", "text", "fonts", "html", "sans-ai"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3 :: Only", "Topic :: Adaptive Technologies", "Topic :: Text Processing :: Fonts"]
 dependencies = ["fonttools>=4.69.1,<5"]
 
+[project.urls]
+Homepage = "https://github.com/skyecon/SansBarrier"
+Repository = "https://github.com/skyecon/SansBarrier"
+Issues = "https://github.com/skyecon/SansBarrier/issues"
+
 [project.optional-dependencies]
 soup = ["beautifulsoup4>=4.12,<5"]
 lxml = ["lxml>=5,<7"]

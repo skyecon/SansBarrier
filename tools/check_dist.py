@@ -3,6 +3,7 @@
 import hashlib
 import tarfile
 import tomllib
+from email.parser import BytesParser
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -10,6 +11,20 @@ from zipfile import ZipFile
 def require(check, reason):
     if not check:
         raise SystemExit(reason)
+
+
+def verify_metadata(payload):
+    metadata = BytesParser().parsebytes(payload)
+    url = "https://github.com/skyecon/SansBarrier"
+    expected_urls = [f"Homepage, {url}", f"Repository, {url}", f"Issues, {url}/issues"]
+    require(
+        sorted(metadata.get_all("Project-URL", [])) == sorted(expected_urls),
+        "Incorrect project links",
+    )
+    require(
+        metadata["Name"] == "sansbarrier" and metadata["Version"] == version,
+        "Incorrect package identity",
+    )
 
 
 root = Path("dist")
@@ -24,6 +39,7 @@ files = ["__init__.py", "_shape.py", "adapters.py", "metrics.json"]
 package = {"sansbarrier/" + n: Path("src/sansbarrier", n) for n in files}
 info = base + ".dist-info/"
 with ZipFile(wheel) as z:
+    verify_metadata(z.read(info + "METADATA"))
     allowed = {
         **package,
         **{info + "licenses/" + n: Path(n) for n in ["LICENSE", "THIRD_PARTY.md"]},
@@ -33,6 +49,7 @@ with ZipFile(wheel) as z:
     for n, p in allowed.items():
         require(z.read(n) == p.read_bytes(), n)
 with tarfile.open(sdist) as z:
+    verify_metadata(z.extractfile(base + "/PKG-INFO").read())
     expected = {
         "LICENSE",
         "THIRD_PARTY.md",
