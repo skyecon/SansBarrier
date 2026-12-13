@@ -10,13 +10,13 @@ SansBarrier helps accessible reading tools recover ordinary Unicode from support
 
 ## Install
 
-Python 3.11 or newer. Version 0.1.0 is a review candidate. Before release, install the reviewed wheel from its directory:
+Python 3.11 or newer:
 
 ```console
-python -m pip install ./sansbarrier-0.1.0-py3-none-any.whl
+pip install sansbarrier
 ```
 
-After the project is published on PyPI, the installation command will be `pip install sansbarrier`. Verify the publisher and project before installing by name. From a source checkout, use `python -m pip install .` instead. The only runtime dependency is fontTools.
+The only runtime dependency is fontTools. No extension, font download or first-run setup is required. Verify the project and publisher before installing. To install a local checkout instead, use `python -m pip install .`.
 
 ## Read a document
 

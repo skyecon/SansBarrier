@@ -1,5 +1,5 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0
 
-First review candidate. Direct offline recovery of supported inline Sans AI web fragments, bounded mappings, parser adapters and reproducible benchmark harness. Python 3.11+. Pre-1.0 APIs may change between minor versions; pin versions in applications.
+Initial alpha release. Direct offline recovery of supported inline Sans AI web fragments, bounded mappings, parser adapters and reproducible benchmark harness. Python 3.11+. Pre-1.0 APIs may change between minor versions; pin versions in applications.
