@@ -211,3 +211,28 @@ def test_inactive(calls):
         sb.decode(
             snippet().replace(")</style>", ")</style>").replace(")}", ");src:url(x)}")
         )
+
+
+@pytest.mark.parametrize("literal", ["ŋ", "\\", "ø"])
+def test_mixed_directional_literal(calls, literal):
+    run = (
+        "\u2066\u202e"
+        + B
+        + "\u200c"
+        + literal
+        + "\u034f\u2060\u200d"
+        + A
+        + "\u202c\u2069"
+    )
+    assert sb.decode(snippet(run)) == "A" + literal + "B"
+
+
+def test_literal_boundaries(calls):
+    assert (
+        sb.decode(snippet("(\u2063" + RUN + "\u200d)\u2060" + A + " 👩‍💻"))
+        == "(AB)A 👩‍💻"
+    )
+    with pytest.raises(sb.DecodeError):
+        sb.decode(snippet(RUN.replace(B, "\u202b")))
+    with pytest.raises(sb.DecodeError):
+        sb.decode(snippet(RUN.replace(B, "\n")))

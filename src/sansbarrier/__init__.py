@@ -7,7 +7,7 @@ from collections import OrderedDict
 from html.parser import HTMLParser
 from threading import RLock
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "DecodeError",
     "Decoder",
@@ -56,8 +56,17 @@ def _faces(css):
 
 
 _GAPS = "\u200c\u200d\u2060\u2063\u034f"
-_CHUNK = re.compile("\u2066\u202e([\ue000-\uf8ff" + _GAPS + "]{1,32})\u202c\u2069")
-_REMOVE = re.compile("(?<=[\ue000-\uf8ff])[" + _GAPS + "]{1,3}(?=[\ue000-\uf8ff])")
+# Some exporters leave a literal Latin character or punctuation among glyphs.
+_GLYPH = r"[\ue000-\uf8ff]"
+_LITERAL = r"[\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f()\\]"
+_TOKEN = f"(?:{_GLYPH}|{_LITERAL})"
+_CHUNK = re.compile(
+    rf"\u2066\u202e(?=[^\u202c]{{0,31}}{_GLYPH})((?:{_TOKEN}|[{_GAPS}]){{1,32}})\u202c\u2069"
+)
+_GAP_RUN = "[" + _GAPS + "]{1,3}"
+_REMOVE = re.compile(
+    f"(?<={_GLYPH}){_GAP_RUN}(?={_TOKEN})|(?<={_LITERAL}){_GAP_RUN}(?={_GLYPH})"
+)
 _VOID = {
     "area",
     "base",
