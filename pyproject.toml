@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sansbarrier"
-version = "0.1.1"
-description = "Because readable text should be readable by everyone."
+version = "0.1.2"
+description = "Recover readable text from supported Sans AI HTML using embedded glyphs, without OCR."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

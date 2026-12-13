@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Clarify when to use SansBarrier and why the original HTML matters. Add a tested search example. No changes to decoding or dependencies.
+
 ## 0.1.1
 
 - Recover bounded reversed glyph groups containing literal extended Latin letters or backslashes. Remove exporter gaps next to literal parentheses when adjacent to encoded glyphs. Ordinary fields and invalid direction controls retain their previous behavior.
