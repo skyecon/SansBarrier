@@ -1,8 +1,8 @@
-# SansBarrier
+# SansBarrier — Sans AI HTML decoder for Python
 
 A page using the Sans AI font can look right in a browser while your HTML parser returns scrambled characters. SansBarrier is a Python library that matches glyphs in supported Sans AI HTML to recover readable text locally, without OCR, an AI model or a network request.
 
-**Keep the original HTML.** SansBarrier needs the inline font definition and the class names that connect it to the text. If you only have the scrambled text from the clipboard, the mapping is missing.
+**Keep the original HTML.** The decoder needs the inline font definition and the class names that connect it to the text.
 
 In one of our Sans AI 6.0.0 test documents, searching the raw text for `Room 204` found nothing. After `extract_text`, the same search found `Room 204 costs $37.95.`
 
@@ -10,7 +10,7 @@ Use only documents you own or have permission to process. Recovery can be incomp
 
 ## Install
 
-Python 3.11 or newer:
+Install [SansBarrier from PyPI](https://pypi.org/project/sansbarrier/) with Python 3.11 or newer:
 
 ```console
 pip install sansbarrier
@@ -22,7 +22,7 @@ The only runtime dependency is fontTools. No extension, font download or first-r
 
 The badge uses public PyPI statistics. SansBarrier collects no usage data.
 
-## Read a document
+## How to extract text from Sans AI HTML in Python
 
 ```python
 from pathlib import Path
@@ -38,6 +38,10 @@ else:
 ```
 
 Pass the complete fragment, including its inline `<style>` and class names. Calling `.get_text()` or `.xpath("//text()")` first loses the font. Give the returned **plain text** to a reading tool, never directly to `innerHTML`. Do not treat a successful match as proof of the original wording; verify critical names, measurements and amounts.
+
+### Why does copied text look scrambled?
+
+The browser uses an embedded font to display familiar letters in place of other Unicode characters. Copying plain text preserves the character codes but loses the font that tells you what they look like. SansBarrier cannot decode that clipboard text alone. Save the original HTML before stripping styles or extracting text with a parser.
 
 ### API
 

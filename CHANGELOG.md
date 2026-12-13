@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Explain how to extract readable text from Sans AI HTML and why copied text alone is insufficient. Update package search terms and documentation links. No decoder or dependency changes.
+
 ## 0.1.2
 
 - Clarify when to use SansBarrier and why the original HTML matters. Add a tested search example. No changes to decoding or dependencies.

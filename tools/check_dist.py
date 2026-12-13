@@ -16,7 +16,12 @@ def require(check, reason):
 def verify_metadata(payload):
     metadata = BytesParser().parsebytes(payload)
     url = "https://github.com/skyecon/SansBarrier"
-    expected_urls = [f"Homepage, {url}", f"Repository, {url}", f"Issues, {url}/issues"]
+    expected_urls = [
+        f"Homepage, {url}",
+        f"Repository, {url}",
+        f"Issues, {url}/issues",
+        f"Documentation, {url}#readme",
+    ]
     require(
         sorted(metadata.get_all("Project-URL", [])) == sorted(expected_urls),
         "Incorrect project links",

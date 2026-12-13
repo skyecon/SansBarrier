@@ -4,18 +4,19 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sansbarrier"
-version = "0.1.2"
-description = "Recover readable text from supported Sans AI HTML using embedded glyphs, without OCR."
+version = "0.1.3"
+description = "Python library to decode Sans AI text from supported HTML using embedded fonts, without OCR or an AI model."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
 authors = [{name = "SansBarrier contributors"}]
-keywords = ["accessibility", "text", "fonts", "html", "sans-ai"]
+keywords = ["sans-ai", "Sans AI decoder", "text extraction", "HTML", "embedded fonts", "glyph matching", "Unicode", "fontTools", "accessibility"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3 :: Only", "Topic :: Adaptive Technologies", "Topic :: Text Processing :: Fonts"]
 dependencies = ["fonttools>=4.69.1,<5"]
 
 [project.urls]
+Documentation = "https://github.com/skyecon/SansBarrier#readme"
 Homepage = "https://github.com/skyecon/SansBarrier"
 Repository = "https://github.com/skyecon/SansBarrier"
 Issues = "https://github.com/skyecon/SansBarrier/issues"

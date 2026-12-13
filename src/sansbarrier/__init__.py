@@ -7,7 +7,7 @@ from collections import OrderedDict
 from html.parser import HTMLParser
 from threading import RLock
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = [
     "DecodeError",
     "Decoder",
