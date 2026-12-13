@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sansbarrier"
+version = "0.1.0"
+description = "Because readable text should be readable by everyone."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+authors = [{name = "SansBarrier contributors"}]
+keywords = ["accessibility", "text", "fonts", "html", "sans-ai"]
+classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3 :: Only", "Topic :: Adaptive Technologies", "Topic :: Text Processing :: Fonts"]
+dependencies = ["fonttools>=4.69.1,<5"]
+
+[project.optional-dependencies]
+soup = ["beautifulsoup4>=4.12,<5"]
+lxml = ["lxml>=5,<7"]
+scrapy = ["Scrapy>=2.12,<3"]
+test = ["pytest>=8,<10", "beautifulsoup4>=4.12,<5", "lxml>=5,<7", "Scrapy>=2.12,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sansbarrier"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/sansbarrier/*.py", "/src/sansbarrier/metrics.json", "/tests/*.py", "/tools/*.py", "/examples/*.py", "/docs/*.md", "/CHANGELOG.md", "/SECURITY.md", "/CONTRIBUTING.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

@@ -1,0 +1,5 @@
+# Safety and reporting
+
+For authorized content only. Prefer an accessible original. Recovered text is untrusted; escape for its destination and never execute it. Do not publish original documents, keys, proprietary fonts or personal data in bug reports. Use private vulnerability reporting in the repository if enabled; otherwise request a private contact channel without disclosing details.
+
+Use a maintained interpreter and patched dependencies. Limits include 4 million characters for parsed fragments, 128 levels, 100,000 text parts, 32 embedded faces, 1 MB per decoded font and 512 distinct input codes per font per call. These are safeguards, not a sandbox. Parsing crafted fonts or markup can consume resources. Process untrusted files in disposable workers with memory, CPU and time limits. The package makes no network requests. Cache entries contain document fingerprints and character mappings; use separate instances across trust boundaries. No OCR or network fallback is invoked. Do not rely on this tool for legal, medical or financial verification.
