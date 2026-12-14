@@ -2,6 +2,7 @@
 
 Not an automatic text filter or a general PDF parser. Use only your own
 exports without intentional directional controls or inserted joiners.
+Unsupported PDF layouts can silently return incorrect text. Check the original.
 The PDF experiment uses private SansBarrier 0.1.3 shape APIs and pypdf.
 """
 

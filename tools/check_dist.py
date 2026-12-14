@@ -1,6 +1,7 @@
 """Allowlist the exact release files and compare to checkout bytes."""
 
 import hashlib
+import os
 import tarfile
 import tomllib
 from email.parser import BytesParser
@@ -36,6 +37,11 @@ root = Path("dist")
 version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf8"))["project"][
     "version"
 ]
+# 0.1.3 is already published. Never stage revised artifacts under its name.
+if os.environ.get("GITHUB_ACTIONS") == "true" and version == "0.1.3":
+    raise SystemExit(
+        "Already released: choose a new version before staging distributions"
+    )
 base = "sansbarrier-" + version
 wheel = root / (base + "-py3-none-any.whl")
 sdist = root / (base + ".tar.gz")
