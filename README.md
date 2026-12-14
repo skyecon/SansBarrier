@@ -2,6 +2,8 @@
 
 A page using the Sans AI font can look right in a browser while your HTML parser returns scrambled characters. SansBarrier is a Python library that matches glyphs in supported Sans AI HTML to recover readable text locally, without OCR, an AI model or a network request.
 
+[SKYECON](https://skyecon.ca/) · [Explore the 54 original samples](https://skyecon.ca/research/sansbarrier/) · [Methods and additional tests](https://github.com/skyecon/SansBarrier/blob/main/docs/TESTING.md) · [PyPI](https://pypi.org/project/sansbarrier/)
+
 **Keep the original HTML.** The decoder needs the inline font definition and the class names that connect it to the text.
 
 In one of our Sans AI 6.0.0 test documents, searching the raw text for `Room 204` found nothing. After `extract_text`, the same search found `Room 204 costs $37.95.`
@@ -68,6 +70,10 @@ assert from_lxml(html.document_fromstring("<p>Bienvenue</p>")) == "Bienvenue"
 ```
 
 The soup and lxml adapters serialize without modifying your tree; the Scrapy adapter reads `response.text`. Each returns text, including on ordinary HTML. For the least overhead, supply the original Unicode source directly.
+
+## Beyond standard HTML
+
+The installed 0.1.3 library handles supported HTML. Separate [research examples](https://github.com/skyecon/SansBarrier/blob/main/examples/extra_formats.py) explore limited PDF, social-mode and mixed-script exports. They are not installed commands or general file readers. Use only trusted local exports and check the [test scope](https://github.com/skyecon/SansBarrier/blob/main/docs/TESTING.md#additional-format-experiments) before running them.
 
 ## Scope and design
 

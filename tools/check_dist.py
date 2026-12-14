@@ -17,7 +17,7 @@ def verify_metadata(payload):
     metadata = BytesParser().parsebytes(payload)
     url = "https://github.com/skyecon/SansBarrier"
     expected_urls = [
-        f"Homepage, {url}",
+        "Homepage, https://skyecon.ca/research/sansbarrier/",
         f"Repository, {url}",
         f"Issues, {url}/issues",
         f"Documentation, {url}#readme",
@@ -67,6 +67,8 @@ with tarfile.open(sdist) as z:
         "docs/RELEASE.md",
         "docs/TESTING.md",
         "examples/read_document.py",
+        "examples/extra_formats.py",
+        "tests/test_extra_formats.py",
         "tests/test_api.py",
         "tests/test_shapes.py",
         "tests/test_official.py",
