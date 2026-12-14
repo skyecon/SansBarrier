@@ -1,6 +1,7 @@
 """Allowlist the exact release files and compare to checkout bytes."""
 
 import hashlib
+import os
 import tarfile
 import tomllib
 from email.parser import BytesParser
@@ -17,7 +18,7 @@ def verify_metadata(payload):
     metadata = BytesParser().parsebytes(payload)
     url = "https://github.com/skyecon/SansBarrier"
     expected_urls = [
-        f"Homepage, {url}",
+        "Homepage, https://skyecon.ca/research/sansbarrier/",
         f"Repository, {url}",
         f"Issues, {url}/issues",
         f"Documentation, {url}#readme",
@@ -36,6 +37,11 @@ root = Path("dist")
 version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf8"))["project"][
     "version"
 ]
+# 0.1.3 is already published. Never stage revised artifacts under its name.
+if os.environ.get("GITHUB_ACTIONS") == "true" and version == "0.1.3":
+    raise SystemExit(
+        "Already released: choose a new version before staging distributions"
+    )
 base = "sansbarrier-" + version
 wheel = root / (base + "-py3-none-any.whl")
 sdist = root / (base + ".tar.gz")
@@ -67,6 +73,8 @@ with tarfile.open(sdist) as z:
         "docs/RELEASE.md",
         "docs/TESTING.md",
         "examples/read_document.py",
+        "examples/extra_formats.py",
+        "tests/test_extra_formats.py",
         "tests/test_api.py",
         "tests/test_shapes.py",
         "tests/test_official.py",
